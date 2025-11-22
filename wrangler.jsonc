@@ -1,0 +1,32 @@
+{
+  "name": "neo4j-mcp-synthesis",
+  "type": "service",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-09-19",
+  "env": {
+    "production": {
+      "name": "neo4j-mcp-synthesis",
+      "routes": [
+        {
+          "pattern": "neo4j-synthesis.marcus-396.workers.dev/*",
+          "zone_name": "marcus-396.workers.dev"
+        }
+      ]
+    }
+  },
+  "vars": {
+    "NEO4J_DATABASE": "neo4j"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AGENT",
+        "class_name": "Neo4jMCPSynthesis",
+        "script_name": "neo4j-mcp-synthesis"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
